@@ -1,6 +1,8 @@
 # Architecture Diagram Skill
 
-用于生成技术架构图、系统原理图、流程图、流水线图、升级对比图与闭环信息图。当前内置 4 种经过基准图验证的视觉风格，可根据图的结构与使用场合进行选择。
+用于生成技术架构图、系统原理图、流程图、流水线图、升级对比图与闭环信息图。当前内置 5 种经过基准图验证的视觉风格，可根据图的结构与使用场合进行选择。
+
+> 基准图规则：每种风格的示例图统一使用 MySQL 架构、查询执行、存储机制或版本能力等概念，便于在同一技术语境下比较视觉表达；该规则不限制用户实际出图的业务主题。
 
 ## 支持的风格
 
@@ -10,6 +12,7 @@
 | [`conveyor-pipeline`](#conveyor-pipeline) | 扁平传送带流水线 | 3–6 阶段的线性流程、数据或业务管线、生命周期 | 约 21:9 |
 | [`handdrawn-pitch`](#handdrawn-pitch) | 手绘马克笔宣讲对比风 | 产品升级、版本对比、能力对照、架构讲解 | 16:10 |
 | [`bold-block-diagram`](#bold-block-diagram) | 粗描边块状企业信息图 | 项目整体架构、协作闭环、研发流水线、编号步骤 | 16:9 |
+| [`chalkboard-flow`](#chalkboard-flow) | 黑板粉笔课堂讲解风 | 流程链路、原理架构、概念对比、教学推演 | 16:9 |
 
 ### `vintage-steampunk`
 
@@ -51,11 +54,22 @@
 
 详细规范：[style-bold-block-diagram.md](references/style-bold-block-diagram.md)
 
+### `chalkboard-flow`
+
+以木框深绿黑板为背景，使用白色与黄色粉笔绘制节点、箭头、短标签和机制要点，并在边角加入低对比度的公式与几何涂鸦。适合课堂或培训中的流程链路、原理架构、概念对比和白板推演式步骤图。
+
+不适合正式企业卡片式汇报、复杂网络拓扑、并发时序、精确比例图表或标签极密集的图。
+
+![chalkboard-flow 风格示例](assets/chalkboard-flow/reference.png)
+
+详细规范：[style-chalkboard-flow.md](references/style-chalkboard-flow.md)
+
 ## 如何选择
 
 - 强调“层与层的包含、支撑、从属”时，选择 `vintage-steampunk`。
 - 强调“阶段与阶段的先后、流转、生命周期”时，选择 `conveyor-pipeline`。
 - 强调“现状与目标、能力与收益的对照讲解”时，选择 `handdrawn-pitch`。
 - 强调“整体架构、责任分组、编号流程或反馈闭环”时，选择 `bold-block-diagram`。
+- 强调“课堂板书、原理推演或教学讲解”时，选择 `chalkboard-flow`。
 
 完整的适用范围、禁忌和新增风格规范见 [风格注册表](references/style-registry.md)。Skill 的执行流程见 [SKILL.md](SKILL.md)。
